@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>L.H.A Library</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+        }
+
+        /* HEADER */
+        .header {
+            color: red;
+            padding: 15px;
+            text-align: center;
+        }
+
+        /* MAIN NAVIGATION */
+        .nav {
+            background: #0044cc;
+            padding: 10px;
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 5px 10px;
+        }
+
+        .nav a:hover {
+            background: white;
+            color: blue;
+            border-radius: 5px;
+        }
+
+        /* SUB-NAVIGATION (GRADES) */
+        .sub-nav {
+            display: none;
+            flex-direction: row;
+            justify-content: flex-start;
+            background: white;
+            padding: 10px;
+            gap: 15px;
+        }
+
+        .sub-nav a {
+            color: blue;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .sub-nav a:hover {
+            background: #ddd;
+            border-radius: 5px;
+            padding: 5px 10px;
+        }
+
+        /* CONTENT */
+        .content {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .content img {
+            border-radius: 10px;
+            width: 80%;
+        }
+
+        .message {
+            font-size: 18px;
+            margin-top: 20px;
+            color: #333;
+        }
+
+        /* LOGIN FORM */
+        .login-container {
+            max-width: 400px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f9f9f9;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .login-container h2 {
+            text-align: center;
+            color: #0044cc;
+        }
+
+        .login-container form {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .login-container input {
+            padding: 10px;
+            font-size: 16px;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+        }
+
+        .login-container button {
+            padding: 10px;
+            background: #0044cc;
+            color: white;
+            font-size: 16px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .login-container button:hover {
+            background: #003399;
+        }
+
+        .error {
+            color: red;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <div class="header">
+        <h1>MINJILA LIGHT HOUSE ACADEMY LIBRARY SYSTEM</h1>
+        <img src="/images/LOGO.jpg" alt="School LOGO" style="width:100px;">
+    </div>
+
+    <!-- NAVIGATION -->
+    <div class="nav">
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/catalogue">Catalogue</a>
+        <a id="others-btn">Others</a>
+    </div>
+
+    <!-- SUB-NAVIGATION -->
+    <div class="sub-nav" id="sub-nav">
+        <a href="/grade/Grade1">Grade 1</a>
+        <a href="/grade/Grade2">Grade 2</a>
+        <a href="/grade/Grade3">Grade 3</a>
+        <a href="/grade/Grade4">Grade 4</a>
+        <a href="/grade/Grade5">Grade 5</a>
+        <a href="/grade/Grade6">Grade 6</a>
+        <a href="/grade/Grade7">Grade 7</a>
+        <a href="/grade/Grade8">Grade 8</a>
+        <a href="/grade/Grade9">Grade 9</a>
+        <a href="/grade/Grade10">Grade 10</a>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="content">
+        <h2 id="greeting"></h2>
+        <script>
+            const greeting = document.getElementById("greeting");
+            const hour = new Date().getHours();
+            if (hour < 12) greeting.innerText = "Good Morning ☀️";
+            else if (hour < 18) greeting.innerText = "Good Afternoon 🌤️";
+            else greeting.innerText = "Good Evening 🌙";
+        </script>
+
+        <h1>Welcome to Light House Academy Library</h1>
+        <p style="font-size:20px;">Welcome Teachers to Light House Academy Library📚</p>
+        <h3>A reader today is a leader tomorrow</h3>
+
+        <!-- GOODBYE MESSAGE -->
+        <div class="message" id="goodbye"></div>
+        <script>
+            const goodbye = document.getElementById("goodbye");
+            if (hour >= 17) goodbye.innerText = "Thank you for visiting today! 🌟 Come back tomorrow to explore more resources!";
+            else if (hour >= 12) goodbye.innerText = "Have a productive day! 📖 Remember to check back for new books!";
+            else goodbye.innerText = "Happy reading! 📚 Come back later to explore more!";
+        </script>
+
+        <!-- TOGGLE SUB-NAVIGATION -->
+        <script>
+            const othersBtn = document.getElementById("others-btn");
+            const subNav = document.getElementById("sub-nav");
+            othersBtn.addEventListener("click", () => {
+                subNav.style.display = subNav.style.display === "flex" ? "none" : "flex";
+            });
+        </script>
+    </div>
+
+</body>
+
+</html>
